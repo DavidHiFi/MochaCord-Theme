@@ -66,4 +66,4 @@ console.log(JSON.stringify({
 }, null, 1));
 ws.close();
 kill();
-rmSync(profileDir, { recursive: true, force: true });
+rmSync(profileDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
