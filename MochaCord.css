@@ -2427,7 +2427,7 @@ body {
     /* sizes */
     --gap: 15px;
     --divider-thickness: 4px;
-    --border-thickness: 2.5px;
+    --border-thickness: 2px;
 
     /* animations */
     --animations: off;
@@ -5140,6 +5140,12 @@ html[data-mc-hover="off"] {
     margin-left: 5px;
 }
 
+
+/* Keyboard focus keeps the house 2px blue ring on every control. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--blue-2) !important;
+    outline-offset: 2px;
+}
 
 /* Typing caret: solid Mocha blue. A CSS theme cannot move a drawn caret with the
    text, so the blue-to-mauve gradient needs a client plugin; this is the house
