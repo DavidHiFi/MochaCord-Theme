@@ -23,6 +23,11 @@ const proc = spawn(browser, [
   '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--window-size=1400,3400',
   'file:///' + htmlPath.replace(/\\/g, '/'),
 ], { stdio: 'ignore' });
+proc.on('error', err => {
+  console.error('could not start the browser at ' + browser + ': ' + err.message);
+  console.error('set MOCHACORD_BROWSER to a Chromium-based browser executable and try again');
+  process.exit(1);
+});
 const kill = () => { try { proc.kill(); } catch {} };
 process.on('exit', kill);
 
