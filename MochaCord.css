@@ -2,7 +2,7 @@
  * @name MochaCord
  * @description A smooth, fluent and comfortable Catppuccin Mocha-style theme for Discord.
  * @author davidhifi
- * @version 3.3.4
+ * @version 3.3.5
  * @website https://github.com/DavidHiFi/MochaCord-Theme
  * @source https://github.com/DavidHiFi/MochaCord-Theme/blob/main/MochaCord.css
  * @authorId 1553713171938938891
@@ -480,7 +480,6 @@ body {
     border-radius: var(--divider-thickness);
     height: calc(100% - 2 * var(--radius-sm));
     top: var(--radius-sm);
-    left: calc(var(--divider-thickness) / -2 + 1px);
     left: calc(var(--radius-sm) / 2);
 }
 
@@ -1706,10 +1705,6 @@ body {
 
     .reactionBtn__23977.forceShow__23977:hover /* fix add reaction button border hover */ {
         border-color: var(--bg-2);
-    }
-
-    .flash__03436[data-flash=true] /* reply message flash */ {
-        background: var(--background-message-highlight);
     }
 
     .flash__03436[data-flash='true'] /* reply message flash */ {
@@ -4976,3 +4971,179 @@ html[data-mc-hover="off"] {
     border-top: none !important;
 }
 
+/* ==== 3.3.5: quests, chat bar, home button, guild tag ==== */
+
+/* 3.3.5: the blue→mauve gradient ring recipe shared by every hover dock below.
+   It is a masked outline hugging any radius, 1.5px thick on all four sides,
+   painted inside the element's edge so it never covers neighbours or shifts
+   layout, and it fades in over 160ms. */
+
+/* Discord moved the chat titlebar into the neq5ug module, so the old
+   subtitleContainer_z_gUBg panel rule no longer matches: the toolbar row above
+   chat renders edge-to-edge, transparent and borderless, and its end buttons
+   read as cut off. Give the bar the same inset rounded panel as the other
+   title bars; no height change and no clipping, all buttons stay reachable. */
+#app-mount .subtitleContainer_neq5ug > .headerBar_neq5ug.container_ybUK7Z {
+    background-color: var(--background-base-lower);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 1px var(--border-subtle); /* hairline inside the edge keeps the bar's 56px height */
+    margin-inline: var(--gap); /* stop the rounded ends touching the window edges */
+    width: auto; /* the bar is a stretched flex child; without this the side margins push it past the panel edge */
+    transition: box-shadow var(--border-hover-transition);
+}
+#app-mount .subtitleContainer_neq5ug > .headerBar_neq5ug.container_ybUK7Z:hover {
+    box-shadow: inset 0 0 0 1px var(--border-hover);
+}
+
+/* The call view header shares that bar, but it also carries the channel status line ("dih · LIVE"),
+   which hangs below the bar's fixed 56px height, and the bar clipped its right rounded end. Let that
+   bar grow to fit its status line and sit inside the panel's top border; the chat titlebar keeps its
+   56px height. */
+#app-mount [class*="callContainer_"] .subtitleContainer_neq5ug > .headerBar_neq5ug.container_ybUK7Z {
+    height: auto;
+    min-height: 56px;
+    margin-top: var(--gap);
+    padding-bottom: 6px;
+}
+
+/* The profile popout's bottom strip is a full-width button whose square corners paint over the
+   panel's rounded bottom corners. Clip the panel so every child stays inside the radius. */
+#app-mount .outer_P1YEjQ.user-profile-popout {
+    overflow: hidden;
+}
+
+/* Discord's filled buttons flip to a light grey on hover; under Mocha every hover keeps a dark fill. */
+#app-mount .outer_P1YEjQ .lookFilled_9OQtot:hover,
+#app-mount .outer_P1YEjQ.user-profile-modal-v2 .lookFilled_9OQtot:hover {
+    background-color: var(--hover);
+}
+
+/* The toolbar buttons (threads, members, search, pins, inbox, ...) in that row
+   have no dock of their own since the row went transparent. Keep their resting
+   dock transparent and draw the gradient ring dock on hover; the ring is a
+   pseudo-element, so button heights are unchanged. */
+#app-mount .toolbar_ybUK7Z .lookBlank_9OQtot {
+    position: relative;
+    border-radius: var(--radius-sm);
+}
+#app-mount .toolbar_ybUK7Z .lookBlank_9OQtot::after,
+#app-mount .tabs_ZTJWQo [role="tab"]::after,
+#app-mount .tabs_ZTJWQo .item_6zZYhF::after,
+#app-mount .questHomePage_iar92T .lookFilled_9OQtot::after,
+#app-mount .questHomeContent_iar92T .lookFilled_9OQtot::after,
+#app-mount .container_M77IY2 .lookFilled_9OQtot::after,
+#app-mount .questCard_M77IY2 .lookFilled_9OQtot::after,
+#app-mount .questCard_iar92T .lookFilled_9OQtot::after,
+#app-mount .container_mAFzaJ .lookFilled_9OQtot::after,
+#app-mount .questTile_mAFzaJ .lookFilled_9OQtot::after,
+#app-mount .questTileV2_mAFzaJ .lookFilled_9OQtot::after,
+#app-mount .questRewardTileInteractive_2-l3h6 .lookFilled_9OQtot::after,
+#app-mount .container_ZTJWQo .lookFilled_9OQtot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px; /* ring thickness on all four sides */
+    background: linear-gradient(90deg, var(--blue-2), var(--purple-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.16s ease-out;
+    pointer-events: none;
+}
+#app-mount .toolbar_ybUK7Z .lookBlank_9OQtot:hover::after,
+#app-mount .tabs_ZTJWQo [role="tab"]:hover::after,
+#app-mount .tabs_ZTJWQo .item_6zZYhF:hover::after,
+#app-mount .questHomePage_iar92T .lookFilled_9OQtot:hover::after,
+#app-mount .questHomeContent_iar92T .lookFilled_9OQtot:hover::after,
+#app-mount .container_M77IY2 .lookFilled_9OQtot:hover::after,
+#app-mount .questCard_M77IY2 .lookFilled_9OQtot:hover::after,
+#app-mount .questCard_iar92T .lookFilled_9OQtot:hover::after,
+#app-mount .container_mAFzaJ .lookFilled_9OQtot:hover::after,
+#app-mount .questTile_mAFzaJ .lookFilled_9OQtot:hover::after,
+#app-mount .questTileV2_mAFzaJ .lookFilled_9OQtot:hover::after,
+#app-mount .questRewardTileInteractive_2-l3h6 .lookFilled_9OQtot:hover::after,
+#app-mount .container_ZTJWQo .lookFilled_9OQtot:hover::after {
+    opacity: 1;
+}
+
+/* The quest page's All / Claim Quest filter tabs render stock text links with
+   Discord's 2px underline bar (::after) on hover and while selected. Replace
+   the underline with pill docks: resting Mocha surface pill, accent-tinted
+   pill plus the persistent gradient ring for the selected tab, ring on hover. */
+#app-mount .tabs_ZTJWQo [role="tab"],
+#app-mount .tabs_ZTJWQo .item_6zZYhF {
+    position: relative;
+    background-color: var(--bg-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0; /* stock overlaps the container border by -1px for its underline */
+    padding: 6px 14px;
+    color: var(--text-2);
+    text-decoration: none !important; /* Discord underlines the tab labels on hover/active */
+    transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
+}
+#app-mount .tabs_ZTJWQo [role="tab"][aria-selected="true"],
+#app-mount .tabs_ZTJWQo .item_6zZYhF.selected_6zZYhF {
+    background-color: color-mix(in srgb, var(--blue-2) 14%, transparent);
+    border-color: color-mix(in srgb, var(--blue-2) 45%, var(--border-subtle));
+    color: var(--text-1);
+}
+#app-mount .tabs_ZTJWQo [role="tab"][aria-selected="true"]::after,
+#app-mount .tabs_ZTJWQo .item_6zZYhF.selected_6zZYhF::after {
+    opacity: 1;
+}
+
+/* Questify, Filters, the orbs chip and every quest card action button (Join
+   Server, Play Now, Complete Now, View Reward, See Code, Pre-Order Now) are
+   Discord's stock lookFilled buttons, which render light and brand-blue on
+   the Mocha page. Darken them to the Mocha surface with a thin resting
+   border and the gradient ring on hover; layout is untouched. */
+#app-mount .questHomePage_iar92T .lookFilled_9OQtot,
+#app-mount .questHomeContent_iar92T .lookFilled_9OQtot,
+#app-mount .container_M77IY2 .lookFilled_9OQtot,
+#app-mount .questCard_M77IY2 .lookFilled_9OQtot,
+#app-mount .questCard_iar92T .lookFilled_9OQtot,
+#app-mount .container_mAFzaJ .lookFilled_9OQtot,
+#app-mount .questTile_mAFzaJ .lookFilled_9OQtot,
+#app-mount .questTileV2_mAFzaJ .lookFilled_9OQtot,
+#app-mount .questRewardTileInteractive_2-l3h6 .lookFilled_9OQtot,
+#app-mount .container_ZTJWQo .lookFilled_9OQtot {
+    position: relative;
+    background-color: var(--bg-2) !important; /* stock paints these light and brand blue */
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-2);
+    transition: border-color 0.16s ease-out;
+}
+
+/* HaloCord's home logo is a 256px squircle PNG that the rail stretches to the
+   full 40px bubble, so the logo paints edge to edge and the bubble fill never
+   shows. Round the bubble and shrink the logo to 28px so it sits centred with
+   the same 40px footprint as the other rail icons, nothing clipped. */
+#app-mount .guilds_pog62O [data-list-item-id="guildsnav___home"] .childWrapper_JJ-hgR {
+    border-radius: var(--radius-lg);
+}
+#app-mount .guilds_pog62O [data-list-item-id="guildsnav___home"] .childWrapper_JJ-hgR > img {
+    flex: none; /* stop the flex bubble stretching the logo back to full size */
+    width: 31px; /* the plate inside the PNG is ~90% of its canvas, so 31px puts the plate at the stock logo's 28px footprint */
+    height: 31px;
+    object-fit: contain; /* the squircle logo keeps its shape, no clipping */
+}
+
+/* In the voice chat user list the guild tag chiplet sits flush against the
+   username (Discord's name container is a flex row with no gap), so the two
+   collide on long names. Add a small left gap to the tag there only. */
+#app-mount .voiceUser_YUoOxm .chipletParent_kQORUk {
+    margin-left: 5px;
+}
+
+
+/* Typing caret: solid Mocha blue. A CSS theme cannot move a drawn caret with the
+   text, so the blue-to-mauve gradient needs a client plugin; this is the house
+   fallback colour for every Discord typing box. */
+input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"] {
+    caret-color: #89b4fa;
+}
