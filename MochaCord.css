@@ -5146,10 +5146,3 @@ html[data-mc-hover="off"] {
     outline: 2px solid var(--blue-2) !important;
     outline-offset: 2px;
 }
-
-/* Typing caret: solid Mocha blue. A CSS theme cannot move a drawn caret with the
-   text, so the blue-to-mauve gradient needs a client plugin; this is the house
-   fallback colour for every Discord typing box. */
-input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"] {
-    caret-color: #89b4fa;
-}
