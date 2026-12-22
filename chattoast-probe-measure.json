@@ -1,0 +1,30 @@
+{
+ "row": {
+  "cls": "toast_d3c698",
+  "rect": [
+   1589,
+   76,
+   304,
+   34
+  ],
+  "radius": "0px",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bf": "no",
+  "border": "1px rgba(255, 255, 255, 0.09)",
+  "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0p"
+ },
+ "wrapper": {
+  "cls": "messageContentWrapper_d3c698",
+  "rect": [
+   1630,
+   77,
+   187.7,
+   32
+  ],
+  "radius": "16px",
+  "bg": "rgb(30, 30, 46)",
+  "bf": "yes",
+  "border": "0px rgb(234, 238, 250)",
+  "shadow": "rgba(0, 0, 0, 0.2) 0px 2px 10px 0px"
+ }
+}

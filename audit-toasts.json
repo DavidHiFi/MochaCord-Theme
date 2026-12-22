@@ -1,0 +1,167 @@
+[
+ {
+  "root": {
+   "cls": "clickable__81391 vc-plugin-icon-button vc-dm-opener-icon",
+   "rect": [
+    1524,
+    2,
+    24,
+    24
+   ],
+   "radius": "6px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bf": "no",
+   "border": "0px rgb(205, 214, 244)",
+   "shadow": "none"
+  },
+  "ancestor": "trailing_c38106",
+  "kids": [
+   {
+    "d": 1,
+    "cls": "",
+    "rect": [
+     1527,
+     5,
+     18,
+     18
+    ],
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bf": "no",
+    "border": "0px rgb(181, 186, 193)",
+    "shadow": "none"
+   },
+   {
+    "d": 2,
+    "cls": "",
+    "rect": [
+     1528.5,
+     6.5,
+     15,
+     15
+    ],
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bf": "no",
+    "border": "0px rgb(181, 186, 193)",
+    "shadow": "none"
+   }
+  ]
+ },
+ {
+  "root": {
+   "cls": "unreadMentionsIndicatorTop_ef3116",
+   "rect": [
+    17,
+    30,
+    64,
+    38
+   ],
+   "radius": "0px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bf": "no",
+   "border": "0px rgba(30, 30, 46, 0.46)",
+   "shadow": "none"
+  },
+  "ancestor": "wrapper_ef3116 guilds__5e434 theme-dark theme-midnight images-dark",
+  "kids": [
+   {
+    "d": 1,
+    "cls": "bar__3b95d unreadMentionsBar_ef3116 unread__3b95d active__3b95d hidden__3b95d",
+    "rect": [
+     23,
+     -10.8,
+     52,
+     26
+    ],
+    "radius": "12px",
+    "bg": "rgb(24, 24, 37)",
+    "bf": "no",
+    "border": "1px rgba(117, 120, 153, 0.2)",
+    "shadow": "yes"
+   },
+   {
+    "d": 2,
+    "cls": "text__3b95d",
+    "rect": [
+     37.9,
+     -5.8,
+     22.2,
+     16
+    ],
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bf": "no",
+    "border": "0px rgb(127, 132, 156)",
+    "shadow": "none"
+   }
+  ]
+ },
+ {
+  "root": {
+   "cls": "unreadMentionsIndicatorBottom_ef3116 unreadMentionsFixedFooter_ef3116",
+   "rect": [
+    17,
+    1002,
+    64,
+    38
+   ],
+   "radius": "0px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bf": "no",
+   "border": "0px rgba(30, 30, 46, 0.46)",
+   "shadow": "none"
+  },
+  "ancestor": "wrapper_ef3116 guilds__5e434 theme-dark theme-midnight images-dark",
+  "kids": [
+   {
+    "d": 1,
+    "cls": "bar__3b95d unreadMentionsBar_ef3116 unread__3b95d active__3b95d hidden__3b95d",
+    "rect": [
+     23,
+     1054.8,
+     52,
+     26
+    ],
+    "radius": "12px",
+    "bg": "rgb(24, 24, 37)",
+    "bf": "no",
+    "border": "1px rgba(117, 120, 153, 0.2)",
+    "shadow": "yes"
+   },
+   {
+    "d": 2,
+    "cls": "text__3b95d",
+    "rect": [
+     37.9,
+     1059.8,
+     22.2,
+     16
+    ],
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bf": "no",
+    "border": "0px rgb(127, 132, 156)",
+    "shadow": "none"
+   }
+  ]
+ },
+ {
+  "root": {
+   "cls": "chatToasts_cb9592 theme-dark theme-darker images-dark",
+   "rect": [
+    1589,
+    76,
+    304,
+    507
+   ],
+   "radius": "0px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bf": "no",
+   "border": "0px rgba(30, 30, 46, 0.46)",
+   "shadow": "none"
+  },
+  "ancestor": "layerContainer__59d0d",
+  "kids": []
+ }
+]
